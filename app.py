@@ -12,6 +12,45 @@ st.set_page_config(
 )
 
 # ==========================================
+# SIMPLE LOGIN SYSTEM
+# ==========================================
+if "logged_in" not in st.session_state:
+    st.session_state.logged_in = False
+    st.session_state.user_type = ""
+    st.session_state.user_name = ""
+
+if not st.session_state.logged_in:
+
+    st.markdown("""
+    <div style='text-align:center;padding:20px'>
+        <h1 style='color:#1B4332;'>🌾 FreshSynk</h1>
+        <h3>Connecting Farmers and Buyers Across Africa</h3>
+    </div>
+    """, unsafe_allow_html=True)
+
+    role = st.radio(
+        "Sign in as:",
+        ["🚜 Farmer", "🏢 Buyer"],
+        horizontal=True
+    )
+
+    name = st.text_input("Full Name")
+    email = st.text_input("Email Address")
+
+    if st.button("Sign In"):
+
+        if name and email:
+            st.session_state.logged_in = True
+            st.session_state.user_type = role
+            st.session_state.user_name = name
+            st.rerun()
+        else:
+            st.error("Please enter your name and email.")
+
+    st.stop()
+
+
+# ==========================================
 # CUSTOM CSS
 # ==========================================
 st.markdown("""
